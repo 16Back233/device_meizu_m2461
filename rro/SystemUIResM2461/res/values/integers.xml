@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Carriers scroll one at a time in the shade header (ShadeCarrierGroup): let each name use
+         the whole slot; longer names marquee. -->
+    <integer name="shade_carrier_max_em">20</integer>
+</resources>

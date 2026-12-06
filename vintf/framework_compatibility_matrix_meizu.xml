@@ -1,0 +1,106 @@
+<compatibility-matrix version="1.0" type="framework">
+    <hal format="hidl" optional="true">
+        <name>vendor.meizu.hardware.aw_light</name>
+        <version>1.0</version>
+        <interface>
+            <name>IAwLight</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.meizu.hardware.fido</name>
+        <version>2.0</version>
+        <interface>
+            <name>IFIDODaemon</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.meizu.hardware.ifaa</name>
+        <version>1.0</version>
+        <interface>
+            <name>IIFAADaemon</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.meizu.hardware.meizu_charging</name>
+        <version>1.0</version>
+        <interface>
+            <name>IMeizuCharging</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.meizu.hardware.meizu_kelog</name>
+        <version>1.0</version>
+        <interface>
+            <name>IMeizuKelog</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.meizu.hardware.meizu_thermal_config</name>
+        <version>1.0</version>
+        <interface>
+            <name>IMeizuThermalConfig</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.meizu.hardware.qsh_geofence</name>
+        <version>1</version>
+        <interface>
+            <name>IQshGeofence</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.meizu.hardware.smart_scene</name>
+        <version>1.0</version>
+        <interface>
+            <name>ISmartScene</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.meizu.sensor_aux</name>
+        <version>1.0</version>
+        <interface>
+            <name>ISensorAux</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="aidl" optional="true">
+        <name>vendor.rongcard.eid</name>
+        <version>1</version>
+        <interface>
+            <name>IEidDeviceAidl</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.xingji.hal.starCore</name>
+        <version>1.0-1</version>
+        <interface>
+            <name>IStarCore</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.xingji.hardware.biometrics.face</name>
+        <version>1.1</version>
+        <interface>
+            <name>IBiometricsFace</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>vendor.xingji.hardware.qsee.store</name>
+        <version>1.0</version>
+        <interface>
+            <name>IQseeStore</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</compatibility-matrix>

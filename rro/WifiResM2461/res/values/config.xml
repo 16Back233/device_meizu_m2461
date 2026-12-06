@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The stock vendor overlay leaves 802.11ac off for SoftAP, so hostapd starts 5 GHz with
+         ieee80211ac=0 and the driver ACS can only pick HT40. The WCN chip does VHT/HE 160 MHz. -->
+    <bool name="config_wifi_softap_ieee80211ac_supported">true</bool>
+</resources>

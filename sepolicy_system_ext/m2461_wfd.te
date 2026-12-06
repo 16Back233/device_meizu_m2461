@@ -1,0 +1,30 @@
+system_internal_prop(m2461_wfd_control_prop)
+
+type m2461_wfd_app, domain, coredomain;
+app_domain(m2461_wfd_app)
+net_domain(m2461_wfd_app)
+binder_use(m2461_wfd_app)
+set_prop(m2461_wfd_app, m2461_wfd_control_prop)
+
+type m2461_wfd_native, domain, coredomain;
+type m2461_wfd_native_exec, exec_type, system_file_type, file_type;
+init_daemon_domain(m2461_wfd_native)
+net_domain(m2461_wfd_native)
+binder_use(m2461_wfd_native)
+hwbinder_use(m2461_wfd_native)
+
+type m2461_wfd_binder_service, service_manager_type, protected_service;
+add_service(m2461_wfd_native, m2461_wfd_binder_service)
+allow m2461_wfd_app m2461_wfd_binder_service:service_manager find;
+binder_call(m2461_wfd_app, m2461_wfd_native)
+binder_call(m2461_wfd_native, m2461_wfd_app)
+binder_call(system_server, m2461_wfd_native)
+binder_call(m2461_wfd_native, system_server)
+binder_call(m2461_wfd_native, audioserver)
+binder_call(m2461_wfd_native, surfaceflinger)
+allow m2461_wfd_native {
+    audioserver_service
+    permission_service
+    surfaceflinger_service
+}:service_manager find;
+r_dir_file(m2461_wfd_native, vendor_configs_file)

@@ -1,0 +1,17 @@
+cc_binary {
+    name: "efsd",
+    srcs: [
+        "util.c",
+        "diag.c",
+        "efs2.c",
+        "main.c",
+    ],
+    cflags: [
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-Wno-error",
+        "-fno-strict-aliasing",
+    ],
+}

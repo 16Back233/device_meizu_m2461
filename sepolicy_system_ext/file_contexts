@@ -1,0 +1,7 @@
+# Stock NFC stack data (Android 17's file_contexts dropped this path).
+/data/nfc(/.*)?    u:object_r:nfc_data_file:s0
+
+/system_ext/bin/wfdservice64    u:object_r:m2461_wfd_native_exec:s0
+
+# OneMind zram setup
+/system_ext/bin/m2461_zram\.sh    u:object_r:m2461_zram_exec:s0

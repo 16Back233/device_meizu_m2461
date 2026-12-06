@@ -1,0 +1,15 @@
+cc_binary {
+    name: "seedump",
+    srcs: ["seedump.cpp"],
+    shared_libs: [
+        "libbinder_ndk",
+        "liblog",
+    ],
+    static_libs: [
+        "android.hardware.secure_element-V1-ndk",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wno-unused-parameter",
+    ],
+}

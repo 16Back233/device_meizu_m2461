@@ -1,0 +1,8 @@
+# QFS4008 ultrasonic fingerprint: take finger-down from the framework (onPointerDown) instead of
+# the kernel qbt_touch handler. With the default (0) the HAL never sees a finger, on a lit screen
+# or off, even with the touch panel FOD gesture enabled (tested 2026-11-27).
+# Screen off, the finger-down comes from the touch panel FOD gesture key via
+# PhoneWindowManager -> SystemUI M2461ScreenOffFodController -> AOD interrupt.
+# Set before class hal starts qfp-daemon.
+on post-fs-data
+    setprop persist.vendor.qfp.fd_events_src 1

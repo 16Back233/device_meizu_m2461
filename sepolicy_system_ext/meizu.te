@@ -1,0 +1,47 @@
+# Stock vendor policy genfscon-labels /proc/mz_info/* with this system_ext type.
+# Without it the combined policy fails to compile on device (bootloop).
+type proc_mz_info, fs_type, proc_type;
+allow init proc_mz_info:file r_file_perms;
+allow system_server proc_mz_info:file r_file_perms;
+
+# Battery state of health for BatteryManager: stock vendor node
+# /sys/class/meizu/charger/wired/soh (ro.m2461.battery_soh_path). It is plain sysfs-labelled,
+# which coredomain may not read, so it gets its own type (genfs_contexts).
+type sysfs_meizu_soh, fs_type, sysfs_type;
+allow system_server sysfs_meizu_soh:file r_file_perms;
+
+# NFC: Android 17 no longer labels /data/nfc, but the stock NFC stack still keeps its event log
+# and NFA storage there (file_contexts + restorecon in init.m2461.rc give it nfc_data_file).
+
+# Flyme Camera is platform-signed (platform_app). Its watermark is a RenderScript kernel that
+# bcc compiles into its code_cache and the app then loads: the same rules apps already have
+# (untrusted_app_all / priv_app_all) for platform apps.
+domain_auto_trans(platform_app_all, rs_exec, rs)
+allow platform_app_all app_data_file:file execute;
+
+# The stock Bluetooth HAL reads /proc/mz_info (labelled with the system_ext type above).
+allow hal_bluetooth_server proc_mz_info:file r_file_perms;
+
+# Flyme panel brightness mode, written by SystemUI while the display is dozing.
+type sysfs_meizu_aod_light, fs_type, sysfs_type;
+allow platform_app_all sysfs_meizu_aod_light:file { getattr open write };
+allow vendor_init sysfs_meizu_aod_light:file setattr;
+
+# Only the device gesture control knob is writable from input policy.
+type sysfs_meizu_touch_gesture, fs_type, sysfs_type;
+allow system_server sysfs_meizu_touch_gesture:file { getattr open write };
+allow vendor_init sysfs_meizu_touch_gesture:file setattr;
+
+# Meizu kernel VIP task scheduling (mz_vip_task.ko): One Mind marks game logic / render
+# threads as VIP by writing "<tid> true|false" to /proc/mz_scheduler/vip_task/vip_task.
+type proc_mz_vip_task, fs_type, proc_type;
+allow system_server proc_mz_vip_task:file rw_file_perms;
+
+type m2461_perfcore_service, system_server_service, service_manager_type;
+# OneMind recorder data for the Settings monitor page.
+allow system_app m2461_perfcore_service:service_manager find;
+allow system_server sysfs_gpu:dir r_dir_perms;
+
+# OneMind MemKeeper: proactive compression of idle background apps into zram
+# (/sys/fs/cgroup/apps/uid_*/pid_*/memory.reclaim).
+allow system_server cgroup_v2:file w_file_perms;

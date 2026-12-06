@@ -1,0 +1,6 @@
+ro.product.flyme.model u:object_r:build_prop:s0 exact string
+ro.m2461.speaker_stereo u:object_r:build_prop:s0 exact bool
+ro.m2461.aod u:object_r:build_prop:s0 exact bool
+
+vendor.wfdservice64    u:object_r:m2461_wfd_control_prop:s0 exact string
+persist.vendor.rcs.                        u:object_r:vendor_persist_rcs_prop:s0

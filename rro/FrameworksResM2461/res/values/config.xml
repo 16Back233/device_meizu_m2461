@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEIZU 21 panel geometry, values from stock Flyme 12.7 framework-res. Without them apps
+     (e.g. the setup wizard's bottom-right button) are drawn under the rounded corners. -->
+<resources>
+    <bool name="config_enableWifiDisplay">true</bool>
+    <!-- Centre punch-hole camera -->
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M1.90735e-06 74C15.464 74 28 61.464 28 46C28 30.536 15.464 18 1.90735e-06 18C-15.464 18 -28 30.536 -28 46C-28 61.464 -15.464 74 1.90735e-06 74Z</string>
+    <string translatable="false" name="config_mainBuiltInDisplayCutoutRectApproximation">M 0.0,0.0 h 60 v 92 h -60 Z</string>
+    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+
+    <!-- Auto-brightness (stock Flyme). Panel nits <-> brightness map, debounce and thresholds are
+         in /product/etc/displayconfig/display_port_131.xml. -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>1</item><item>3</item><item>6</item><item>10</item><item>20</item>
+        <item>50</item><item>100</item><item>200</item><item>300</item><item>500</item>
+        <item>700</item><item>800</item><item>1000</item><item>1500</item><item>2000</item>
+        <item>3000</item><item>5000</item><item>6000</item><item>8000</item><item>10000</item>
+        <item>15000</item><item>25000</item><item>65000</item>
+    </integer-array>
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>3.26</item><item>5.7</item><item>18.9</item><item>21.4</item><item>29</item>
+        <item>55</item><item>75</item><item>91</item><item>99</item><item>106</item>
+        <item>126</item><item>148</item><item>167</item><item>198</item><item>279</item>
+        <item>305</item><item>436</item><item>480</item><item>500</item><item>590</item>
+        <item>680</item><item>880</item><item>1000</item><item>1053</item>
+    </array>
+    <!-- Flyme leaves always-on display off until the user enables it. -->
+    <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAlwaysOnEnabled">false</bool>
+    <bool name="config_dozeAfterScreenOffByDefault">true</bool>
+    <integer name="config_screenBrightnessDoze">17</integer>
+    <item name="config_screenBrightnessDozeFloat" type="dimen" format="float">0.062992125</item>
+
+    <!-- Screen-off fingerprint unlock: touch panel FOD gesture -> AOD interrupt
+         (SystemUI M2461ScreenOffFodController). -->
+    <bool name="config_screen_off_udfps_enabled">true</bool>
+    <bool name="config_screen_off_udfps_default_on">true</bool>
+    <bool name="config_supportDoubleTapWake">true</bool>
+    <!-- Stock Flyme colour modes (QDCM render intents in qdcm_calib_data_AMB655CY02_SAMSUNG):
+         264 Natural (自然), 266 Professional (专业, the D65-* modes; reviews measure its white
+         point against CIE 2015 10°), 265 Vibrant (鲜艳). Default 266: persist.sys.sf.native_mode
+         in device.mk. -->
+    <integer-array name="config_availableColorModes">
+        <item>264</item>
+        <item>266</item>
+        <item>265</item>
+    </integer-array>
+
+    <!-- Match the Flyme IMS platform capabilities. Carrier configuration controls availability. -->
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+    <bool name="config_device_vt_available">true</bool>
+    <!-- Stock Flyme FrameworksResCommon_Sys: carrier VoLTE on by default (carrier config can
+         still turn it off) and both 5G NSA and SA supported. -->
+    <bool name="config_carrier_volte_available">true</bool>
+    <bool name="config_telephony5gNonStandalone">true</bool>
+    <bool name="config_telephony5gStandalone">true</bool>
+</resources>

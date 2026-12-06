@@ -1,0 +1,3 @@
+# Flyme enables the QSPA modem APKs before Android scans system packages.
+on init
+    setprop ro.boot.vendor.qspa.modem enabled

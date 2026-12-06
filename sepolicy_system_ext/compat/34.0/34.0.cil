@@ -1,0 +1,7 @@
+;; Map system_ext types that the stock (34.0) vendor policy references.
+(typeattribute vendor_dataservice_app_34_0)
+(expandtypeattribute (vendor_dataservice_app_34_0) true)
+(typeattributeset vendor_dataservice_app_34_0 (vendor_dataservice_app))
+(typeattribute vendor_persist_rcs_prop_34_0)
+(expandtypeattribute (vendor_persist_rcs_prop_34_0) true)
+(typeattributeset vendor_persist_rcs_prop_34_0 (vendor_persist_rcs_prop))

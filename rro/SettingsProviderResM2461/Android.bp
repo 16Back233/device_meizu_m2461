@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "SettingsProviderResM2461",
+    product_specific: true,
+}

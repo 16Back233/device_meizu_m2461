@@ -1,0 +1,15 @@
+# m2461 system_ext init additions.
+
+# vendor.atfwd (modem AT forwarding, test use only) dies on a seccomp lseek on this system and
+# init restarts it about once a minute; each crash runs flags_health_check, which floods the
+# SELinux audit log. Not needed: keep it stopped.
+on property:sys.boot_completed=1
+    stop vendor.atfwd
+
+on property:init.svc.vendor.atfwd=running && property:sys.boot_completed=1
+    stop vendor.atfwd
+
+# /data/nfc from earlier boots carries system_data_file: relabel (see sepolicy file_contexts).
+on post-fs-data
+    mkdir /data/nfc 0770 nfc nfc
+    restorecon_recursive /data/nfc

@@ -1,0 +1,21 @@
+# Bring-up debug logger (see pxlog.sh). Remove before sharing builds.
+# The init "write" markers go straight to the logdump block device (sde63 on
+# MEIZU 21; by-name symlinks are refused by init's O_NOFOLLOW) so we can tell
+# whether second-stage init reached these triggers even if the service fails.
+service pxlog /system_ext/bin/pxlog.sh
+    user root
+    group root log system
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on early-init
+    write /dev/block/sde63 "PXMARK early-init\n"
+    start pxlog
+
+on init
+    write /dev/block/sde63 "PXMARK init\n"
+    start pxlog
+
+on late-init
+    write /dev/block/sde63 "PXMARK late-init\n"

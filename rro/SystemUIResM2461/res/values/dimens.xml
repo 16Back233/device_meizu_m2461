@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Collapsed status bar placed exactly like the expanded shade header:
+  clock starts at 16dp (header padding), and the right icon group ends on the
+  privacy-dot inset (20dp) with no extra end padding, so icons don't jump when
+  the shade is pulled down.
+-->
+<resources>
+    <dimen name="status_bar_padding_start">16dp</dimen>
+    <dimen name="status_bar_padding_end">0dp</dimen>
+    <dimen name="status_bar_icons_padding_end">0dp</dimen>
+    <!-- UDFPS icon: 6000 um fingerprint glyph needs the panel pixel pitch (392 dpi -> 64.8 um).
+         Unset (-1) gives a negative icon size and a 3095 px padding on the lockscreen icon. -->
+    <item name="pixel_pitch" format="float" type="dimen">64.8</item>
+    <!-- Nav handle at the stock Flyme mBack size: 80dp long, 3dp thick (see LauncherResM2461). -->
+    <dimen name="navigation_handle_radius">1.5dp</dimen>
+    <dimen name="navigation_home_handle_width">80dp</dimen>
+</resources>

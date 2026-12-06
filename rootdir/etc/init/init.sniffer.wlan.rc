@@ -1,0 +1,49 @@
+
+on property:vendor.sniffer.start=1
+#    start chmod_sniffer
+    write /sys/module/qca_cld3_kiwi_v2/parameters/con_mode 4
+    ifup wlan0
+    write /sys/class/net/wlan0/monitor_mode_channel ${vendor.sniffer.settings}
+# logreport will use tcpdump to collect logs
+#    start sniffer
+
+on property:vendor.sniffer.start=0
+    write /sys/module/qca_cld3_kiwi_v2/parameters/con_mode 0
+    start wlan_down
+#    start chmod_sniffer_file
+#    stop sniffer
+
+#on property:vendor.sniffer.clear=*
+#    start clear_sniffer
+
+#service sniffer /system/bin/tcpdump -i wlan0 -v -w /data/misc/wifi/sniffer.pcap
+#    class core
+#    group system wifi
+#    oneshot
+#    disabled
+
+#service clear_sniffer /system/bin/rm  /data/misc/wifi/sniffer.pcap
+#    class core
+#    user root
+#    group system wifi
+#    oneshot
+#    disabled
+
+#service chmod_sniffer /system/bin/chmod  0777 /data/misc/wifi
+#    class core
+#    user root
+#    group system wifi
+#    oneshot
+#    disabled
+
+#service chmod_sniffer_file /system/bin/chmod  0777 /data/misc/wifi/sniffer.pcap
+#    class core
+#    user root
+#    group system wifi
+#    oneshot
+#    disabled
+
+service wlan_down /system/bin/ifconfig wlan0 down
+    class core
+    oneshot
+    disabled

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stock Flyme (FrameworksResCommon_Sys): on China Telecom an LTE/unknown voice RAT is treated
+     as RIL_RADIO_TECHNOLOGY_1xRTT (6), so the phone type stays CDMA. -->
+<resources>
+    <integer name="config_volte_replacement_rat">6</integer>
+</resources>

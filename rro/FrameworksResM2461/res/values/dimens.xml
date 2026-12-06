@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="rounded_corner_radius">97px</dimen>
+    <dimen name="status_bar_height_default">92px</dimen>
+    <dimen name="status_bar_height_portrait">92px</dimen>
+    <dimen name="status_bar_height_landscape">92px</dimen>
+    <!-- Brightness: vendor SDM maps float * 10239 to a Meizu "star brightness" level and
+         looks up DBV + digital gain in /vendor/etc/display/starbrightness.xml
+         (backlight_min 1, backlight_normal_max 8191, backlight_max 10239 = HBM).
+         Slider: level 1 (lowest, DBV 50) .. level 8191 (normal max, DBV 2047).
+         The maximum is the full panel range (1.0 = level 10239); display_port_131.xml's
+         highBrightnessMode transitionPoint (0.79998 = level 8191) keeps the slider and auto
+         brightness at 8191 except in sunlight. It must stay below this maximum, or
+         system_server dies parsing the display config (boot loop). -->
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.0000977</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.3976</item>
+</resources>

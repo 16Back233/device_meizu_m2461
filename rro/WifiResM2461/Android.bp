@@ -1,0 +1,4 @@
+runtime_resource_overlay {
+    name: "WifiResM2461",
+    product_specific: true,
+}

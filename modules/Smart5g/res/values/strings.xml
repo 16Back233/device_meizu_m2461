@@ -1,0 +1,20 @@
+<resources>
+    <string name="smart_5g_apps_title">Apps that keep 5G</string>
+    <string name="smart_5g_apps_summary">Keep 5G NSA available while a selected app is in the foreground and Smart 5G is on.</string>
+    <string name="smart_5g_apps_search">Search apps</string>
+    <string name="smart_5g_apps_empty">No matching apps</string>
+    <string-array name="flyme_smart_5g_default_apps" translatable="false">
+        <item>com.antutu.ABenchMark</item>
+        <item>com.primatelabs.geekbench</item>
+        <item>com.andromeda.androbench2</item>
+        <item>com.jie.speed</item>
+        <item>com.quickbird.speedtest</item>
+        <item>org.zwanoo.android.speedtest</item>
+        <item>com.quickbird.speedtestmaster</item>
+        <item>com.syezon.lab.networkspeed</item>
+        <item>com.xiaoli.speedtestpro</item>
+        <item>cn.lezhi.speedtest</item>
+        <item>com.flyme.superspeedtest</item>
+        <item>com.flyme.netadmin</item>
+    </string-array>
+</resources>

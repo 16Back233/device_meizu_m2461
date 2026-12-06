@@ -1,0 +1,22 @@
+# OneMind memory: no storage-backed swap, zram = RAM size with zstd.
+
+on post-fs-data
+    # Meizu smart_zram swaps to a file on /data (nandswap): keep it off.
+    setprop persist.vendor.meizu.smart_zram false
+    # AOSP mmd zram writeback (also a file on /data): keep it off.
+    setprop mmd.zram.writeback.enabled false
+
+service m2461_zram /system_ext/bin/m2461_zram.sh
+    class late_start
+    user root
+    group root system
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start m2461_zram
+
+# After the rebuild (the vendor post_boot script has set 100 by then): prefer compressing app
+# memory into zram over dropping file cache, so background apps survive longer.
+on property:init.svc.m2461_zram=stopped
+    write /proc/sys/vm/swappiness 160

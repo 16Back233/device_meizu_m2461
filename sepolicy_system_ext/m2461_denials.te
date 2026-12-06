@@ -1,0 +1,30 @@
+# m2461: denials seen with the stock vendor on this system, allowed where the platform policy
+# can express them (no vendor-only types) and no neverallow forbids it. None of them broke a
+# feature in enforcing tests; they are allowed so the log stays clean and no rarely used path
+# fails later.
+
+# Kernel threads (firmware loads, kworkers acting for pm-service, init.qti.write, surfaceflinger,
+# the fingerprint init thread) trip dac_override / dac_read_search. A platform neverallow forbids
+# allowing them, nothing failed in enforcing tests, so they are only kept out of the log.
+dontaudit kernel self:global_capability_class_set { dac_override dac_read_search };
+
+# init writes a vendor block device at boot. (Its write to the UFS queue's discard_max_bytes,
+# plain sysfs, is forbidden by a platform neverallow: left denied.)
+allow init block_device:blk_file write;
+allow init debugfs_tracing_debug:dir mounton;
+
+# (make_f2fs reading plain sysfs: platform neverallow for core domains, left denied.)
+
+# The stock audio HAL lists /sys/kernel/debug (sysfs-labelled here).
+allow hal_audio_server sysfs:dir { read open };
+
+# (Secure element HAL reading a private init property: platform neverallow, left denied.)
+
+# vendor_modprobe logs to the debug kmsg device while loading system_dlkm modules.
+allow vendor_modprobe kmsg_debug_device:chr_file { open write ioctl };
+
+# Android System Intelligence (priv-app) reads /proc/version.
+allow priv_app_all proc_version:file { read open getattr };
+
+# (servicemanager calling back the stock codec service: "mediacodec" is a vendor type, not
+# nameable here, left denied.)

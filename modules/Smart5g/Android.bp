@@ -1,0 +1,12 @@
+android_app {
+    name: "M2461Smart5g",
+    srcs: ["src/**/*.java"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    libs: ["extphonelib"],
+    uses_libs: ["extphonelib"],
+    dex_preopt: { enabled: false },
+}

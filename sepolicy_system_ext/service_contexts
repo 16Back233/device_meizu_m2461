@@ -1,0 +1,2 @@
+wfdservice64    u:object_r:m2461_wfd_binder_service:s0
+m2461_perfcore          u:object_r:m2461_perfcore_service:s0

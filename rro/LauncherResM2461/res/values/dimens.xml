@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gesture nav handle (drawn by the launcher taskbar on phones) at the stock Flyme mBack
+         size: MBackButtonView 90dp wide minus 2 x 5dp padding = 80dp, 3dp thick
+         (navigation_handle_radius 1.5dp). -->
+    <dimen name="taskbar_stashed_small_screen">80dp</dimen>
+    <dimen name="taskbar_stashed_handle_height">3dp</dimen>
+</resources>

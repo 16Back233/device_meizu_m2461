@@ -1,0 +1,5 @@
+# Goodix primary touch panel on the Meizu 21.
+key 116 POWER
+key 143 WAKEUP
+key 624 WAKEUP
+key 626 BUTTON_15

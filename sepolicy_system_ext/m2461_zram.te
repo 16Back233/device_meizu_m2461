@@ -1,0 +1,31 @@
+# OneMind zram setup (/system_ext/bin/m2461_zram.sh): zram0 = MemTotal, zstd.
+type m2461_zram, domain, coredomain;
+type m2461_zram_exec, system_file_type, exec_type, file_type;
+init_daemon_domain(m2461_zram)
+
+# sh + toybox (grep, tr, cut, sleep, cat, mkswap, swapon, swapoff)
+allow m2461_zram shell_exec:file rx_file_perms;
+allow m2461_zram toolbox_exec:file rx_file_perms;
+allow m2461_zram system_file:dir r_dir_perms;
+
+allow m2461_zram proc_meminfo:file r_file_perms;
+allow m2461_zram proc_swaps:file r_file_perms;
+
+allow m2461_zram sysfs:dir search;
+allow m2461_zram sysfs:lnk_file read;
+allow m2461_zram sysfs_zram:dir search;
+allow m2461_zram sysfs_zram:file rw_file_perms;
+allow m2461_zram sysfs_zram:lnk_file read;
+
+allow m2461_zram block_device:dir search;
+allow m2461_zram { ram_device swap_block_device }:blk_file rw_file_perms;
+
+# swapon / swapoff
+allow m2461_zram self:capability sys_admin;
+
+# vm.swappiness = 160 (m2461_zram.rc, written by init once the zram rebuild is done)
+type proc_m2461_swappiness, fs_type, proc_type;
+allow init proc_m2461_swappiness:file w_file_perms;
+
+# OneMind status page (LiveStats / MemKeeper.zramStatus) shows vm.swappiness.
+allow system_server proc_m2461_swappiness:file r_file_perms;

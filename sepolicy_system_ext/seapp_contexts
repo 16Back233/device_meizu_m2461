@@ -1,0 +1,10 @@
+user=_app seinfo=platform name=org.codeaurora.ims isPrivApp=true domain=m2461_telephony_app type=app_data_file levelFrom=all
+user=_app seinfo=platform name=com.qualcomm.qcrilmsgtunnel isPrivApp=true domain=m2461_telephony_app type=app_data_file levelFrom=all
+# QCRIL declares a global process name different from its package name.
+user=_app seinfo=platform name=com.qti.phone domain=m2461_telephony_app type=app_data_file levelFrom=all
+user=_app seinfo=platform name=com.qualcomm.qti.telephonyservice domain=m2461_telephony_app type=app_data_file levelFrom=all
+
+user=_app seinfo=platform name=com.qualcomm.wfd.service:wfd_service isPrivApp=true domain=m2461_wfd_app type=app_data_file levelFrom=all
+
+# QTI data services (ImsRcsService, ImsDataChannelService), as stock QCOM system_ext policy.
+user=radio seinfo=platform name=.dataservices domain=vendor_dataservice_app type=radio_data_file

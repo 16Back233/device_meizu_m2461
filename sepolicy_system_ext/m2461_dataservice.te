@@ -1,0 +1,34 @@
+# QTI data services process (vendor.qti.imsrcs / ImsDataChannelService run as
+# "<pkg>.dataservices" under android.uid.phone). The stock vendor policy only lets
+# vendor_dataservice_app_34_0 reach the IMS factory / IMS DC AIDL services, so the
+# process must run in this domain (mapped in compat/34.0/34.0.cil), as on stock Flyme.
+type vendor_dataservice_app, domain;
+typeattribute vendor_dataservice_app coredomain;
+typeattribute vendor_dataservice_app mlstrustedsubject;
+app_domain(vendor_dataservice_app)
+net_domain(vendor_dataservice_app)
+binder_use(vendor_dataservice_app)
+hwbinder_use(vendor_dataservice_app)
+
+binder_call(vendor_dataservice_app, radio)
+binder_call(radio, vendor_dataservice_app)
+binder_call(vendor_dataservice_app, m2461_telephony_app)
+binder_call(m2461_telephony_app, vendor_dataservice_app)
+
+allow vendor_dataservice_app {
+  app_api_service
+  system_api_service
+  audioserver_service
+  radio_service
+}:service_manager find;
+
+allow vendor_dataservice_app radio_data_file:dir create_dir_perms;
+allow vendor_dataservice_app radio_data_file:{ file lnk_file } create_file_perms;
+get_prop(vendor_dataservice_app, radio_prop)
+get_prop(vendor_dataservice_app, telephony_config_prop)
+
+# persist.vendor.rcs.* (single-registration switch), labeled as on stock.
+system_public_prop(vendor_persist_rcs_prop)
+get_prop(appdomain, vendor_persist_rcs_prop)
+get_prop(system_server, vendor_persist_rcs_prop)
+set_prop(vendor_dataservice_app, vendor_persist_rcs_prop)

@@ -1,0 +1,20 @@
+type m2461_telephony_app, domain, coredomain;
+app_domain(m2461_telephony_app)
+net_domain(m2461_telephony_app)
+binder_use(m2461_telephony_app)
+hal_client_domain(m2461_telephony_app, hal_telephony)
+
+binder_call(m2461_telephony_app, radio)
+binder_call(radio, m2461_telephony_app)
+# Keep the framework service lookups available to these platform-signed apps.
+allow m2461_telephony_app { app_api_service system_api_service }:service_manager find;
+allow m2461_telephony_app radio_service:service_manager find;
+allow m2461_telephony_app audioserver_service:service_manager find;
+get_prop(m2461_telephony_app, radio_prop)
+get_prop(m2461_telephony_app, telephony_config_prop)
+
+# The stock IMS stack reads persist.vendor.radio.* (vendor_radio_prop, e.g. the ATEL carrier).
+# Vendor types cannot be named from system_ext with a prebuilt vendor policy; the platform
+# attribute covers it, and vendor_restricted props are the ones meant to be readable by the
+# platform (vendor_internal ones stay unreachable).
+allow m2461_telephony_app vendor_restricted_property_type:file { getattr open read map };

@@ -1,0 +1,26 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.meizu.m2461.smart5g">
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+    <uses-permission android:name="com.qualcomm.qti.permission.USE_EXT_TELEPHONY_SERVICE" />
+    <uses-permission android:name="android.permission.MANAGE_ACTIVITY_TASKS" />
+    <uses-permission android:name="android.permission.MANAGE_GAME_MODE" />
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+    <application
+        android:name=".Smart5gApplication"
+        android:allowBackup="false"
+        android:directBootAware="true"
+        android:hasCode="true"
+        android:persistent="true">
+        <activity android:name=".AppSelectionActivity" android:exported="true"
+            android:permission="android.permission.MODIFY_PHONE_STATE"
+            android:label="@string/smart_5g_apps_title"
+            android:theme="@android:style/Theme.DeviceDefault" />
+        <uses-library android:name="com.qti.extphone.extphonelib" />
+    </application>
+</manifest>
